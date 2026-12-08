@@ -1,0 +1,20 @@
+{
+  "name": "aetherbase-wallet",
+  "private": true,
+  "description": "AetherBase wallet core: key derivation and hybrid ECDSA-STARK + Falcon-512 signing for Starknet. Experimental, unaudited.",
+  "license": "MIT",
+  "workspaces": [
+    "packages/kit"
+  ],
+  "scripts": {
+    "test": "npm test -w packages/kit",
+    "typecheck": "tsc -p packages/kit",
+    "test:independent": "tools/independent-deriver/build.sh && python3 -I tools/independent-deriver/derive.py && node tools/independent-deriver/random-diff.mjs 60",
+    "build:falcon-wasm": "packages/kit/wasm/build.sh"
+  },
+  "devDependencies": {
+    "esbuild": "0.24.0",
+    "typescript": "5.6.3",
+    "vitest": "2.1.8"
+  }
+}
