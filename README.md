@@ -10,8 +10,6 @@ The library inside [AetherBase](https://aetherbase.xyz) that creates keys and si
 
 The on-chain side lives in the separate AetherBase contracts repository.
 
-> **Experimental and unaudited.** No security review has taken place. Keep amounts small.
-
 ## Layout
 
 | Path | Contents |
