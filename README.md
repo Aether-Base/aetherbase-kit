@@ -5,6 +5,8 @@ The library inside [AetherBase](https://aetherbase.xyz) that creates keys and si
 - **Key derivation:** recovery words → STARK-curve ECDSA key + Falcon-512 key.
 - **Hybrid signing:** every transaction carries an ECDSA-STARK signature *and* a Falcon-512 signature.
 - **Account upgrades:** the calls that move an existing Starknet account to the hybrid contract.
+- **Classic accounts:** signing with the STARK key alone for wallet classes this kit has not upgraded yet.
+- **Solana:** the same Falcon-512 key, adapted for Solana's ed25519 verifier and wire format.
 
 The on-chain side lives in the separate AetherBase contracts repository.
 
@@ -14,7 +16,7 @@ The on-chain side lives in the separate AetherBase contracts repository.
 
 | Path | Contents |
 | --- | --- |
-| [`packages/kit/`](packages/kit/) | Core library. `keys.ts` (derivation), `falcon.ts` + `falcon_ref.ts` (signing), `account.ts` (upgrade and migration calls, account inspection), `release.ts` (pinned class hashes per network). |
+| [`packages/kit/`](packages/kit/) | Core library. `keys.ts` (derivation), `falcon.ts` + `falcon_ref.ts` (signing), `account.ts` (upgrade and migration calls, account inspection), `classic.ts` (signing for not-yet-upgraded wallet classes), `solana.ts` (Solana ed25519 adapter for the same Falcon-512 key), `release.ts` (pinned class hashes per network). |
 | [`packages/kit/wasm/`](packages/kit/wasm/) | Builds the PQClean Falcon-512 reference to WebAssembly. The result is committed as `src/falcon_wasm.ts`, with its SHA-256. |
 | [`tools/independent-deriver/`](tools/independent-deriver/) | A second implementation of key derivation in Python and C. It shares no code with the TypeScript kit and is used to cross-check it. |
 | [`upstream/`](upstream/) | The few files from [0xjuno/starknet-pq-account](https://github.com/0xjuno/starknet-pq-account) (MIT) that the tests compare against: the original JavaScript signer, its README and the Sepolia release. |
